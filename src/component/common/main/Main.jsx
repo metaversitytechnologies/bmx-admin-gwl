@@ -61,6 +61,8 @@ import CompletedMatka from "../../pages/Matka/CompletedMatka";
 import InplayMatkaDetail from "../../pages/Matka/InplayMatkaDetail";
 import AllBetsMatka from "../../pages/Matka/AllBetsMatka";
 import SetMatkaResult from "../../pages/Matka/SetMatkaResult";
+import AuraCasinoList from "../../pages/AuraCasino/AuraCasinoList";
+import AuraCasinoView from "../../pages/AuraCasino/AuraCasinoView";
 
 const Main = () => {
   let appUrl = window.location.hostname.split(".");
@@ -130,6 +132,8 @@ const Main = () => {
         />
         <Route path="/delete-bet" element={<DeleteBet />} />
         <Route path="/inplay-casino" element={<MatchLedgerCasino />} />
+        <Route path="/aura-casino" element={<AuraCasinoList />} />
+        <Route path="/aura-casino/:launchId" element={<AuraCasinoView />} />
         <Route path="/casino/:id?" element={<CasinoMainPage />} />
         <Route
           path="/display-games/:id/:name/:date?"

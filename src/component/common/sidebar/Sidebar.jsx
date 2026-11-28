@@ -263,6 +263,10 @@ const Sidebar = (props) => {
                   key: "13-details",
                   label: <Link to="/casinoprofitandloss">Casino Details</Link>,
                 },
+                {
+                  key: "13-aura",
+                  label: <Link to="/aura-casino">Aura Casino</Link>,
+                },
               ],
             },
             {
@@ -977,6 +981,14 @@ const Sidebar = (props) => {
                         to="/casinoprofitandloss"
                         onClick={() => props?.action()}>
                         Casino Details
+                      </Link>
+                    ),
+                  },
+                  {
+                    key: "13-aura",
+                    label: (
+                      <Link to="/aura-casino" onClick={() => props?.action()}>
+                        Aura Casino
                       </Link>
                     ),
                   },
