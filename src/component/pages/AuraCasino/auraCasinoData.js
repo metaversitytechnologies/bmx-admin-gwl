@@ -10,7 +10,7 @@ export const AURA_CASINO_URL = String(env.VITE_AURA_CASINO_URL || "https://aurag
   .replace(/\/+$/, "");
 export const AURA_OPERATOR_ID = String(env.VITE_AURA_OPERATOR_ID || "9689").trim();
 // Aura routes wallet callbacks by this prefix on our token (same as the client site).
-export const AURA_TOKEN_PREFIX = String(env.VITE_AURA_TOKEN_PREFIX ?? "ant99-").trim();
+export const AURA_TOKEN_PREFIX = String(env.VITE_AURA_TOKEN_PREFIX ?? "ant999-").trim();
 
 export const AURA_TABS = ["All Games", "Teenpatti", "Poker", "Roulette", "Baccarat", "Virtual"];
 
