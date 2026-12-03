@@ -196,6 +196,21 @@ const Main = () => {
           element={<SuperAgentLimitDetails />}
         />
         <Route path="/completed-casino" element={<CasinoPandLDetail />} />
+        {/* shortcut: Aura Inplay and Casino Details still use the Diamond endpoints; swap when the backend has Aura ones */}
+        <Route path="/aura-inplay-casino" element={<MatchLedgerCasino />} />
+        {/* key: stops Diamond rows from staying on screen when switching pages */}
+        <Route
+          path="/aura-completed-casino"
+          element={<CasinoPandLDetail key="aura" aura />}
+        />
+        <Route
+          path="/aura-display-games/:id/:name/:date?"
+          element={<DisplayGames key="aura" aura />}
+        />
+        <Route
+          path="/aura-casinoprofitandloss"
+          element={<CasinoProfitAndLoss />}
+        />
         <Route path="/client/create-super/:id?" element={<NewCreateUser />} />
         <Route path="/rules" element={<Rulespage />} />
         <Route

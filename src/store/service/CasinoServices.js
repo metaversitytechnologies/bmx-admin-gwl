@@ -77,8 +77,10 @@ export const casinoDetailsApi = createApi({
       }),
     }),
     getCasinoBetListByTable: build.query({
-      query: (body) => ({
-        url: `/ant-pro/get-casino-bets-by-tableid`,
+      query: ({ aura, ...body }) => ({
+        url: aura
+          ? `/ant-pro/get-aura-bets-by-tableid`
+          : `/ant-pro/get-casino-bets-by-tableid`,
         method: "POST",
         body,
       }),

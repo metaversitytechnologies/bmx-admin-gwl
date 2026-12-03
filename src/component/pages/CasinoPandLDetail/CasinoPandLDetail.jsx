@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { useState } from "react";
 import { Button, Card, Col, DatePicker, Row, Space, Table, Tag } from "antd";
 import { Link } from "react-router-dom";
@@ -8,7 +9,7 @@ import CustomLoading from "../../common/CustomLoading/CustomLoading";
 
 const { RangePicker } = DatePicker;
 
-const CasinoPandLDetail = () => {
+const CasinoPandLDetail = ({ aura = false }) => {
   const [dateRange, setDateRange] = useState([
     dayjs().subtract(7, "day"),
     dayjs(),
@@ -20,6 +21,7 @@ const CasinoPandLDetail = () => {
   const { data, isLoading, isFetching } = useGetCompletdCasinoQuery({
     fromDate,
     toDate,
+    aura,
   });
 
   const handleDateChange = (dates) => {
@@ -93,7 +95,7 @@ const CasinoPandLDetail = () => {
                       color: "#545454",
                     }}>
                     <Link
-                      to={`/display-games/${record.casinoId}/${record.eventName}/${record.date}`}>
+                      to={`/${aura ? "aura-" : ""}display-games/${record.casinoId}/${encodeURIComponent(record.eventName)}/${record.date}`}>
                       Display Games
                     </Link>
                   </Button>

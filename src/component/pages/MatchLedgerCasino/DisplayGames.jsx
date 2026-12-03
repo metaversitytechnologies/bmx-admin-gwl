@@ -1,15 +1,17 @@
+/* eslint-disable react/prop-types */
 import { Card, Table } from "antd";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGetCasinoBetListByTableQuery } from "../../../store/service/CasinoServices";
 import moment from "moment";
 import CustomLoading from "../../common/CustomLoading/CustomLoading";
 
-const DisplayGames = () => {
+const DisplayGames = ({ aura = false }) => {
   const nav = useNavigate();
   const { id, name, date } = useParams();
   const { data, isLoading, isFetching } = useGetCasinoBetListByTableQuery({
     tableId: id,
     isActive: true,
+    aura,
   });
 
   const totalPnl = data?.data?.reduce((acc, item) => {

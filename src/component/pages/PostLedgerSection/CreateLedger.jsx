@@ -1,4 +1,4 @@
-import { Button, Card, Empty, message, Row, Pagination } from "antd";
+import { Button, Card, Empty, message, Popconfirm, Row, Pagination } from "antd";
 import { useNavigate } from "react-router-dom";
 import moment from "moment";
 import { useState } from "react";
@@ -37,7 +37,9 @@ const CreateLedger = ({ forPostLedger }) => {
         message.error(res?.message);
       }
     } else {
-      const res = await getRolllback({ matchId: item?.matchId }).unwrap();
+      const body = { matchId: item?.matchId };
+      console.log("rollback body", body);
+      const res = await getRolllback(body).unwrap();
       if (res?.status) {
         message.success(res?.message);
         refetch();
@@ -100,13 +102,23 @@ const CreateLedger = ({ forPostLedger }) => {
                   <td>{forPostLedger ? "No" : "Yes"}</td>
                   <td>{getFormattedDate(res.lederPostDate)}</td>
                   <td>
-                    <Button
-                      type="primary"
-                      onClick={() => handleCreate(res)}
-                      loading={isLoading || loading}
-                      className="in_play_btn">
-                      {forPostLedger ? "Create Ledger" : "Rollback"}
-                    </Button>
+                    <Popconfirm
+                      title="Rollback this ledger?"
+                      description={res?.matchName}
+                      okText="Yes, rollback"
+                      cancelText="Cancel"
+                      disabled={forPostLedger}
+                      onConfirm={() => {
+                        handleCreate(res);
+                      }}>
+                      <Button
+                        type="primary"
+                        onClick={forPostLedger ? () => handleCreate(res) : undefined}
+                        loading={isLoading || loading}
+                        className="in_play_btn">
+                        {forPostLedger ? "Create Ledger" : "Rollback"}
+                      </Button>
+                    </Popconfirm>
                   </td>
                 </tr>
               ))

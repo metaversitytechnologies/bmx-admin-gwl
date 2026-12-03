@@ -258,9 +258,11 @@ export const sportDetailsApi = createApi({
       },
     }),
     getCompletdCasino: build.query({
-      query: (body) => {
+      query: ({ aura, ...body }) => {
         return {
-          url: `/ant-pro/get-completed-casino-detail`,
+          url: aura
+            ? `/ant-pro/get-completed-aura-detail`
+            : `/ant-pro/get-completed-casino-detail`,
           method: "POST",
           body,
         };

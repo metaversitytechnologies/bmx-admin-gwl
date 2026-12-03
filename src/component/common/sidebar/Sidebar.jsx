@@ -263,9 +263,44 @@ const Sidebar = (props) => {
                   key: "13-details",
                   label: <Link to="/casinoprofitandloss">Casino Details</Link>,
                 },
+              ],
+            },
+            {
+              key: "aura",
+              icon: (
+                <HoverIcon
+                  id="aura"
+                  hoveredItem={hoveredItem}
+                  setHoveredItem={setHoveredItem}
+                  defaultSrc="/Images/casino.png"
+                  hoverSrc="/Images/casino-hover.png"
+                  width={24}
+                  hoverWidth={23}
+                />
+              ),
+              label: (
+                <div
+                  onMouseEnter={() => setHoveredItem("aura")}
+                  onMouseLeave={() => setHoveredItem(null)}>
+                  Aura Casino
+                </div>
+              ),
+              children: [
                 {
-                  key: "13-aura",
-                  label: <Link to="/aura-casino">Aura Casino</Link>,
+                  key: "aura-inplay",
+                  label: <Link to="/aura-inplay-casino">Inplay Casino</Link>,
+                },
+                {
+                  key: "aura-completed",
+                  label: <Link to="/aura-completed-casino">Completed Casino</Link>,
+                },
+                {
+                  key: "aura-details",
+                  label: <Link to="/aura-casinoprofitandloss">Casino Details</Link>,
+                },
+                {
+                  key: "aura-games",
+                  label: <Link to="/aura-casino">Aura Games</Link>,
                 },
               ],
             },
@@ -984,11 +1019,58 @@ const Sidebar = (props) => {
                       </Link>
                     ),
                   },
+                ],
+              },
+              {
+                key: "aura",
+                icon: (
+                  <HoverIcon
+                    id="aura"
+                    hoveredItem={hoveredItem}
+                    setHoveredItem={setHoveredItem}
+                    defaultSrc="/Images/casino.png"
+                    hoverSrc="/Images/casino-hover.png"
+                    width={24}
+                    hoverWidth={23}
+                  />
+                ),
+                label: (
+                  <div
+                    onMouseEnter={() => setHoveredItem("aura")}
+                    onMouseLeave={() => setHoveredItem(null)}>
+                    Aura Casino
+                  </div>
+                ),
+                children: [
                   {
-                    key: "13-aura",
+                    key: "aura-inplay",
+                    label: (
+                      <Link to="/aura-inplay-casino" onClick={() => props?.action()}>
+                        Inplay Casino
+                      </Link>
+                    ),
+                  },
+                  {
+                    key: "aura-completed",
+                    label: (
+                      <Link to="/aura-completed-casino" onClick={() => props?.action()}>
+                        Completed Casino
+                      </Link>
+                    ),
+                  },
+                  {
+                    key: "aura-details",
+                    label: (
+                      <Link to="/aura-casinoprofitandloss" onClick={() => props?.action()}>
+                        Casino Details
+                      </Link>
+                    ),
+                  },
+                  {
+                    key: "aura-games",
                     label: (
                       <Link to="/aura-casino" onClick={() => props?.action()}>
-                        Aura Casino
+                        Aura Games
                       </Link>
                     ),
                   },
