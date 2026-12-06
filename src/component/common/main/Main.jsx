@@ -133,7 +133,7 @@ const Main = () => {
         <Route path="/delete-bet" element={<DeleteBet />} />
         <Route path="/inplay-casino" element={<MatchLedgerCasino />} />
         <Route path="/aura-casino" element={<AuraCasinoList />} />
-        <Route path="/aura-casino/:launchId" element={<AuraCasinoView />} />
+        <Route path="/aura-casino/play/:launchId" element={<AuraCasinoView />} />
         <Route path="/casino/:id?" element={<CasinoMainPage />} />
         <Route
           path="/display-games/:id/:name/:date?"
@@ -196,20 +196,37 @@ const Main = () => {
           element={<SuperAgentLimitDetails />}
         />
         <Route path="/completed-casino" element={<CasinoPandLDetail />} />
-        {/* shortcut: Aura Inplay and Casino Details still use the Diamond endpoints; swap when the backend has Aura ones */}
-        <Route path="/aura-inplay-casino" element={<MatchLedgerCasino />} />
+        {/* shortcut: the Aura Inplay ledger post still uses the Diamond endpoint; swap when the backend has an Aura one */}
+        <Route path="/aura-casino/inplay" element={<MatchLedgerCasino key="aura" aura />} />
         {/* key: stops Diamond rows from staying on screen when switching pages */}
         <Route
-          path="/aura-completed-casino"
+          path="/aura-casino/completed"
           element={<CasinoPandLDetail key="aura" aura />}
         />
         <Route
-          path="/aura-display-games/:id/:name/:date?"
+          path="/aura-casino/rounds/:id/:name/:date?"
           element={<DisplayGames key="aura" aura />}
         />
+        <Route path="/aura-casino/bets/:id" element={<AllBets key="aura" aura />} />
         <Route
-          path="/aura-casinoprofitandloss"
-          element={<CasinoProfitAndLoss />}
+          path="/aura-casino/ledger/:date"
+          element={<CasinoPLMinus key="aura" aura />}
+        />
+        <Route
+          path="/aura-casino/ledger/:date/report"
+          element={<RoulettePlusMinus key="aura" aura />}
+        />
+        <Route
+          path="/aura-casino/plus-minus/:date/:id"
+          element={<AndarBaharPlusMinus key="aura" aura />}
+        />
+        <Route
+          path="/aura-casino/details"
+          element={<CasinoProfitAndLoss key="aura" aura />}
+        />
+        <Route
+          path="/aura-casino/details/:id/:fromDate/:toDate"
+          element={<CasinoProfitAndLossDetails key="aura" aura />}
         />
         <Route path="/client/create-super/:id?" element={<NewCreateUser />} />
         <Route path="/rules" element={<Rulespage />} />

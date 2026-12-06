@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { Button, Card, Col, DatePicker, Modal, Row, Space, Tag } from "antd";
 import { Link } from "react-router-dom";
 import {
@@ -7,13 +8,26 @@ import {
 import moment from "moment";
 import CustomLoading from "../../common/CustomLoading/CustomLoading";
 import { useState } from "react";
+import {
+  auraTables,
+} from "../AuraCasino/auraCasinoData";
 
 const { RangePicker } = DatePicker;
 
-const MatchLedgerCasino = () => {
+const MatchLedgerCasino = ({ aura = false }) => {
   const [open, setOpen] = useState(false);
 
-  const { data, isFetching, isLoading } = useGetLiveCasinoListQuery();
+  const { data, isFetching, isLoading } = useGetLiveCasinoListQuery(undefined, {
+    skip: aura,
+  });
+  // No Aura list endpoint: list the local Aura catalogue (gameId = tableId).
+  const rows = aura
+    ? auraTables.map((game) => ({
+        tableId: game.gameId,
+        name: game.name,
+        viewUrl: `/aura-casino/play/${encodeURIComponent(game.launchId)}`,
+      }))
+    : data?.data;
 
   const [trigger, { isLoading: loading }] = useGetLedgerPostMutation();
 
@@ -27,12 +41,12 @@ const MatchLedgerCasino = () => {
   };
 
   const renderTableRows = () =>
-    data?.data?.map((items, index) => (
+    rows?.map((items, index) => (
       <tr key={index}>
         <td>{index + 1}</td>
         <td>
           <Link
-            to={`/casino/${items?.tableId}`}
+            to={items?.viewUrl || `/casino/${items?.tableId}`}
             className="gx-text-blue"
             style={{ fontWeight: 400 }}>
             {items?.name}
@@ -55,10 +69,10 @@ const MatchLedgerCasino = () => {
                 borderRadius: "5px",
                 marginRight: "15px",
               }}>
-              <Link to={`/casino/${items?.tableId}`}>View</Link>
+              <Link to={items?.viewUrl || `/casino/${items?.tableId}`}>View</Link>
             </Button>
             <Button type="link" className="Display_Games">
-              <Link to={`/display-games/${items?.tableId}/${items?.name}`}>
+              <Link to={`/${aura ? "aura-casino/rounds" : "display-games"}/${items?.tableId}/${encodeURIComponent(items?.name)}`}>
                 Display Games
               </Link>
             </Button>
@@ -82,7 +96,7 @@ const MatchLedgerCasino = () => {
     <div className="match_slip match_ledger">
       <Card
         className="sport_detail team_name"
-        title="Match Ledger"
+        title={`${aura ? "Aura " : ""}Inplay Casino`}
         extra={<button>Back</button>}
         style={{ margin: 0, width: "100%" }}>
         <div className="gx-mt-3">
@@ -114,15 +128,18 @@ const MatchLedgerCasino = () => {
                 Submit
               </Button>
             </Col>
-            <Col xs={6} style={{ textAlign: "left" }}>
-              <Button
-                type="primary"
-                className="gx-border-redius0 "
-                onClick={showModal}
-                style={{ height: 36, lineHeight: "30px" }}>
-                Post Casino Ledger
-              </Button>
-            </Col>
+            {/* Hidden on Aura: the post endpoint is Diamond's; show it once the backend has an Aura one */}
+            {!aura && (
+              <Col xs={6} style={{ textAlign: "left" }}>
+                <Button
+                  type="primary"
+                  className="gx-border-redius0 "
+                  onClick={showModal}
+                  style={{ height: 36, lineHeight: "30px" }}>
+                  Post Casino Ledger
+                </Button>
+              </Col>
+            )}
           </Row>
         </div>
 

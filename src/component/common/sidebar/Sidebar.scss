@@ -74,9 +74,22 @@
               font-weight: 600;
               margin-top: 5px;
             }
+            // Icons are 22-24px wide; a fixed width keeps every label on one line.
+            .ant-menu-submenu-title > img,
+            > img {
+              width: 24px;
+            }
             .ant-menu-sub {
               margin-top: 0px;
               margin-left: 8px;
+              // Sub-items sit under their parent's label and read lighter than it.
+              .ant-menu-item {
+                padding-left: 64px !important;
+                .ant-menu-title-content {
+                  font-weight: 400;
+                  font-size: 13px;
+                }
+              }
             }
             &:hover {
               color: #fa8c15;

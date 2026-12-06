@@ -106,6 +106,12 @@ export const auraCasinoGames = Object.values(auraCasinoCollections).flat();
 /** Aura's crash game (Aviator). */
 export const AURA_CRASH_GAME = { name: "Aviator", gameId: 67722, launchId: "677222", thumb: "" };
 
+// One entry per table (gameId): some tables sit in two collections above.
+const seenTables = new Set();
+export const auraTables = [...auraCasinoGames, ...auraVirtualGames, AURA_CRASH_GAME].filter(
+  (game) => !seenTables.has(game.gameId) && seenTables.add(game.gameId)
+);
+
 export function getAuraGamesByTab(tab = "All Games") {
   if (tab === "Virtual") return auraVirtualGames;
   if (tab === "All Games") return auraCasinoGames;

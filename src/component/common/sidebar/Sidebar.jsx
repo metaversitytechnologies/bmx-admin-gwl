@@ -208,11 +208,11 @@ const Sidebar = (props) => {
                 />
               ),
               label: (
-                <span
+                <div
                   onMouseEnter={() => setHoveredItem("3")}
                   onMouseLeave={() => setHoveredItem(null)}>
                   Sports-Betting
-                </span>
+                </div>
               ),
               children: [
                 {
@@ -288,15 +288,15 @@ const Sidebar = (props) => {
               children: [
                 {
                   key: "aura-inplay",
-                  label: <Link to="/aura-inplay-casino">Inplay Casino</Link>,
+                  label: <Link to="/aura-casino/inplay">Inplay Casino</Link>,
                 },
                 {
                   key: "aura-completed",
-                  label: <Link to="/aura-completed-casino">Completed Casino</Link>,
+                  label: <Link to="/aura-casino/completed">Completed Casino</Link>,
                 },
                 {
                   key: "aura-details",
-                  label: <Link to="/aura-casinoprofitandloss">Casino Details</Link>,
+                  label: <Link to="/aura-casino/details">Casino Details</Link>,
                 },
                 {
                   key: "aura-games",
@@ -932,11 +932,11 @@ const Sidebar = (props) => {
                   />
                 ),
                 label: (
-                  <span
+                  <div
                     onMouseEnter={() => setHoveredItem("3")}
                     onMouseLeave={() => setHoveredItem(null)}>
                     Sports-Betting
-                  </span>
+                  </div>
                 ),
                 children: [
                   {
@@ -1045,7 +1045,7 @@ const Sidebar = (props) => {
                   {
                     key: "aura-inplay",
                     label: (
-                      <Link to="/aura-inplay-casino" onClick={() => props?.action()}>
+                      <Link to="/aura-casino/inplay" onClick={() => props?.action()}>
                         Inplay Casino
                       </Link>
                     ),
@@ -1053,7 +1053,7 @@ const Sidebar = (props) => {
                   {
                     key: "aura-completed",
                     label: (
-                      <Link to="/aura-completed-casino" onClick={() => props?.action()}>
+                      <Link to="/aura-casino/completed" onClick={() => props?.action()}>
                         Completed Casino
                       </Link>
                     ),
@@ -1061,7 +1061,7 @@ const Sidebar = (props) => {
                   {
                     key: "aura-details",
                     label: (
-                      <Link to="/aura-casinoprofitandloss" onClick={() => props?.action()}>
+                      <Link to="/aura-casino/details" onClick={() => props?.action()}>
                         Casino Details
                       </Link>
                     ),

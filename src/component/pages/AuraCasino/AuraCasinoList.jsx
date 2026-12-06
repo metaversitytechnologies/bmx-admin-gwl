@@ -13,7 +13,7 @@ const FALLBACK_THUMB = "/Images/casino.png";
 
 /**
  * Aura Casino lobby for the admin panel (same tables as the client site).
- * Clicking a table opens it in /aura-casino/:launchId.
+ * Clicking a table opens it in /aura-casino/play/:launchId.
  */
 const AuraCasinoList = () => {
   const navigate = useNavigate();
@@ -44,7 +44,7 @@ const AuraCasinoList = () => {
               key={`${game.launchId}-${game.name}`}
               className="aura_casino_tile"
               onClick={() =>
-                navigate(`/aura-casino/${encodeURIComponent(game.launchId)}`)
+                navigate(`/aura-casino/play/${encodeURIComponent(game.launchId)}`)
               }>
               {game.thumb ? (
                 <img

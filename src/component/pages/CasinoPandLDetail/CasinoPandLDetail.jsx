@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { useState } from "react";
 import { Button, Card, Col, DatePicker, Row, Space, Table, Tag } from "antd";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import dayjs from "dayjs";
 
 import { useGetCompletdCasinoQuery } from "../../../store/service/SportDetailServices";
@@ -10,6 +10,7 @@ import CustomLoading from "../../common/CustomLoading/CustomLoading";
 const { RangePicker } = DatePicker;
 
 const CasinoPandLDetail = ({ aura = false }) => {
+  const nav = useNavigate();
   const [dateRange, setDateRange] = useState([
     dayjs().subtract(7, "day"),
     dayjs(),
@@ -80,7 +81,7 @@ const CasinoPandLDetail = ({ aura = false }) => {
                     }}
                     type="primary">
                     <Link
-                      to={`/Casino/AndarBahar/plus-minus-type/${record?.date}/${record?.casinoId}`}>
+                      to={aura ? `/aura-casino/plus-minus/${record?.date}/${record?.casinoId}` : `/Casino/AndarBahar/plus-minus-type/${record?.date}/${record?.casinoId}`}>
                       plusminus
                     </Link>
                   </Button>
@@ -95,7 +96,7 @@ const CasinoPandLDetail = ({ aura = false }) => {
                       color: "#545454",
                     }}>
                     <Link
-                      to={`/${aura ? "aura-" : ""}display-games/${record.casinoId}/${encodeURIComponent(record.eventName)}/${record.date}`}>
+                      to={`/${aura ? "aura-casino/rounds" : "display-games"}/${record.casinoId}/${encodeURIComponent(record.eventName)}/${record.date}`}>
                       Display Games
                     </Link>
                   </Button>
@@ -109,7 +110,7 @@ const CasinoPandLDetail = ({ aura = false }) => {
                     marginRight: "15px",
                   }}
                   type="primary">
-                  <Link to={`/plusminuscasinodeatils/${record.date}`}>
+                  <Link to={`/${aura ? "aura-casino/ledger" : "plusminuscasinodeatils"}/${record.date}`}>
                     plusminus2
                   </Link>
                 </Button>
@@ -131,8 +132,8 @@ const CasinoPandLDetail = ({ aura = false }) => {
           width: "100%",
         }}
         className="sport_detail team_name"
-        title="Casino PandL Detail"
-        extra={<button>Back</button>}>
+        title={`${aura ? "Aura " : ""}Casino PandL Detail`}
+        extra={<button onClick={() => nav(-1)}>Back</button>}>
         <div className="gx-mt-3">
           <Row
             className="date_picker gx-px-5"

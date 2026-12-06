@@ -1,10 +1,11 @@
+/* eslint-disable react/prop-types */
 import { useNavigate, useParams } from "react-router-dom";
 import { useState } from "react";
 import { Table } from "antd";
 import { useGetCompletedPlusMinusQuery } from "../../../../store/service/SportDetailServices";
 import CustomLoading from "../../../common/CustomLoading/CustomLoading";
 
-const AndarBaharPlusMinus = () => {
+const AndarBaharPlusMinus = ({ aura = false }) => {
   const nav = useNavigate();
   const handleBackClick = () => {
     nav(-1);
@@ -22,6 +23,7 @@ const AndarBaharPlusMinus = () => {
       userId: userId,
       date: date,
       casinoId: id,
+      aura,
     },
     { refetchOnMountOrArgChange: true }
   );
