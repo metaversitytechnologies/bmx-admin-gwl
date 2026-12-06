@@ -24,3 +24,6 @@ admin
 *.njsproj
 *.sln
 *.sw?
+
+# Playwright MCP snapshots and screenshots
+.playwright-mcp/
