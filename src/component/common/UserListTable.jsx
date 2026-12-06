@@ -28,6 +28,7 @@ import {
   useSuperuserListMutation,
   useUserBetLockMutation,
   useUserCasinoLockMutation,
+  useUserAuraLockMutation,
 } from "../../store/service/supermasteAccountStatementServices";
 import {
   useGetGenerateMutation,
@@ -104,6 +105,7 @@ const UserListTable = ({
   const [getBetLock] = useUserBetLockMutation();
   const [getUserActiveDeactive] = useGetUserActiveDeactiveMutation();
   const [getCasinoLock] = useUserCasinoLockMutation();
+  const [getAuraLock] = useUserAuraLockMutation();
   const [
     getPartnershipData,
     { data: partnershipDetail, isLoading: loadingPartnership },
@@ -182,6 +184,20 @@ const UserListTable = ({
     const result = await getCasinoLock({
       userId: res?.userId,
       isLock: !res?.casinoLock,
+    }).unwrap();
+    if (result?.status) {
+      openNotification(result?.message);
+      fetchData();
+      resetDropdownStates();
+    } else {
+      openNotificationError(result?.message);
+    }
+  };
+
+  const handleBlockAura = async (res) => {
+    const result = await getAuraLock({
+      userId: res?.userId,
+      isLock: !res?.auraBetLock,
     }).unwrap();
     if (result?.status) {
       openNotification(result?.message);
@@ -342,6 +358,16 @@ const UserListTable = ({
           </div>
         ),
         key: "4",
+      },
+
+      // Block/Unblock Aura Casino
+      !isDeadClient && {
+        label: (
+          <div onClick={() => handleBlockAura(res)}>
+            {res?.auraBetLock ? "UnBlock Aura" : "Block Aura"}
+          </div>
+        ),
+        key: "aura",
       },
 
       // Edit Client

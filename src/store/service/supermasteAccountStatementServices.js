@@ -135,6 +135,15 @@ export const supermasteAccountStatementApi = createApi({
       invalidatesTags: ["superUserList"],
     }),
 
+    userAuraLock: build.mutation({
+      query: (body) => ({
+        url: "/ant-pro/aura-bet-lock",
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: ["superUserList"],
+    }),
+
     casinoList: build.query({
       query: (body) => ({
         url: `/user/get-casino-bet-lock`,
@@ -279,6 +288,7 @@ export const {
   useSuperuserListMutation,
   useChildListDetailsQuery,
   useUserCasinoLockMutation,
+  useUserAuraLockMutation,
   useGetCreateUserMutation,
   useGetUserDetailsQuery,
   useUserIdForSearchQuery,
