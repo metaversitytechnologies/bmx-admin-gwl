@@ -7,6 +7,7 @@ import {
 } from "../../../store/service/SportDetailServices";
 import { useParams } from "react-router-dom";
 import Marquee from "react-fast-marquee";
+import { FANCY_GROUPS } from "../../../store/constant";
 
 const getDisplayMessage = (message) =>
   message && message !== "null" ? message : "";
@@ -43,13 +44,7 @@ const FancyData = ({ data }) => {
   return (
     <>
       {data &&
-        Object.entries(data)
-          ?.sort(
-            ([, a], [, b]) =>
-              Number(a?.[0]?.srno ?? 0) - Number(b?.[0]?.srno ?? 0)
-          )
-          .map(([item, values]) => {
-            if (["Odds", "Bookmaker"].includes(item)) return <></>;
+        FANCY_GROUPS.map((item) => [item, data[item]]).map(([item, values]) => {
 
             // const filteredValues = values?.filter((fancy) =>
             //   activeFancyIds.has(fancy?.sid)
